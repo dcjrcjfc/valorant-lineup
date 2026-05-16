@@ -21,11 +21,12 @@ class DatabaseService {
     Hive.registerAdapter(MapModelAdapter());
     Hive.registerAdapter(LineupModelAdapter());
 
-    // 检查版本，旧版本先删除 lineups Box（数据格式不兼容）
+    // 检查版本，旧版本先删除数据格式不兼容的 Box
     final metaBoxTemp = await Hive.openBox(metaBox);
     final storedVersion = metaBoxTemp.get('presetVersion', defaultValue: 0) as int;
     if (storedVersion < _presetVersion) {
       await Hive.deleteBoxFromDisk(lineupsBox);
+      await Hive.deleteBoxFromDisk(mapsBox);
     }
 
     // 打开 Box
