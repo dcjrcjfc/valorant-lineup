@@ -458,7 +458,6 @@ class _LineupCard extends StatefulWidget {
 
 class _LineupCardState extends State<_LineupCard> {
   List<MemoryImage> _cachedImages = [];
-  int _currentPage = 0;
 
   @override
   void initState() {
@@ -499,80 +498,55 @@ class _LineupCardState extends State<_LineupCard> {
                   size: 20, color: AppColors.textSecondary),
             ),
           if (hasImages)
-            AspectRatio(
-              aspectRatio: 16 / 10,
-              child: Stack(
-                children: [
-                  // 图片轮播
-                  PageView.builder(
-                    itemCount: _cachedImages.length,
-                    onPageChanged: (i) => setState(() => _currentPage = i),
-                    itemBuilder: (context, index) {
-                      return ZoomableImage(
-                        imageProvider: _cachedImages[index],
-                      );
-                    },
-                  ),
-                  // 画笔按钮（编辑当前图片）
-                  if (widget.isEditMode && widget.onBrush != null)
-                    Positioned(
-                      left: 8,
-                      top: 8,
-                      child: GestureDetector(
-                        onTap: () => widget.onBrush!(_currentPage),
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: AppColors.background.withValues(alpha: 0.7),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Icon(Icons.brush,
-                              size: 20, color: AppColors.primary),
-                        ),
-                      ),
-                    ),
-                  // 上传图片按钮（追加图片）
-                  if (widget.isEditMode && widget.onUpload != null)
-                    Positioned(
-                      right: 8,
-                      top: 8,
-                      child: GestureDetector(
-                        onTap: widget.onUpload,
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: AppColors.background.withValues(alpha: 0.7),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Icon(Icons.add_photo_alternate,
-                              size: 20, color: AppColors.primary),
-                        ),
-                      ),
-                    ),
-                  // 页码指示器（多图时显示）
-                  if (_cachedImages.length > 1)
-                    Positioned(
-                      bottom: 8,
-                      left: 0,
-                      right: 0,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(_cachedImages.length, (i) {
-                          return Container(
-                            width: 6,
-                            height: 6,
-                            margin: const EdgeInsets.symmetric(horizontal: 3),
+            ..._cachedImages.asMap().entries.map((entry) {
+              final index = entry.key;
+              final image = entry.value;
+              return AspectRatio(
+                aspectRatio: 16 / 10,
+                child: Stack(
+                  children: [
+                    ZoomableImage(imageProvider: image),
+                    // 画笔按钮
+                    if (widget.isEditMode && widget.onBrush != null)
+                      Positioned(
+                        left: 8,
+                        top: 8,
+                        child: GestureDetector(
+                          onTap: () => widget.onBrush!(index),
+                          child: Container(
+                            padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: i == _currentPage
-                                  ? AppColors.text
-                                  : AppColors.textSecondary.withValues(alpha: 0.5),
+                              color: AppColors.background.withValues(alpha: 0.7),
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                          );
-                        }),
+                            child: const Icon(Icons.brush,
+                                size: 20, color: AppColors.primary),
+                          ),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
+              );
+            }),
+          // 上传图片按钮（编辑模式下显示）
+          if (widget.isEditMode && widget.onUpload != null)
+            GestureDetector(
+              onTap: widget.onUpload,
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                color: AppColors.background.withValues(alpha: 0.3),
+                child: const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.add_photo_alternate,
+                        size: 18, color: AppColors.primary),
+                    SizedBox(width: 6),
+                    Text('追加图片',
+                        style: TextStyle(
+                            color: AppColors.primary, fontSize: AppText.caption)),
+                  ],
+                ),
               ),
             ),
           Padding(
