@@ -498,7 +498,7 @@ class _LineupCardState extends State<_LineupCard> {
               child: const Icon(Icons.drag_handle,
                   size: 20, color: AppColors.textSecondary),
             ),
-          if (hasImages && _expanded)
+          if (hasImages && (_expanded || widget.isEditMode))
             ..._cachedImages.asMap().entries.map((entry) {
               final index = entry.key;
               final image = entry.value;
