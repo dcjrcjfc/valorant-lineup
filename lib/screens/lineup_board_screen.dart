@@ -357,7 +357,7 @@ class _LineupBoardScreenState extends State<LineupBoardScreen> {
                 backgroundColor: AppColors.card,
                 collapsedBackgroundColor: AppColors.card,
                 title: Text(
-                  '$header (${siteLineups.length})',
+                  header,
                   style: const TextStyle(
                     color: AppColors.text,
                     fontWeight: FontWeight.bold,
