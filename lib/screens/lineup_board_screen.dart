@@ -458,6 +458,7 @@ class _LineupCard extends StatefulWidget {
 
 class _LineupCardState extends State<_LineupCard> {
   List<MemoryImage> _cachedImages = [];
+  bool _expanded = false;
 
   @override
   void initState() {
@@ -497,7 +498,7 @@ class _LineupCardState extends State<_LineupCard> {
               child: const Icon(Icons.drag_handle,
                   size: 20, color: AppColors.textSecondary),
             ),
-          if (hasImages)
+          if (hasImages && _expanded)
             ..._cachedImages.asMap().entries.map((entry) {
               final index = entry.key;
               final image = entry.value;
@@ -549,37 +550,66 @@ class _LineupCardState extends State<_LineupCard> {
                 ),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.lineup.title,
-                        style: const TextStyle(
-                          color: AppColors.text,
-                          fontSize: AppText.body,
-                          fontWeight: FontWeight.bold,
+          GestureDetector(
+            onTap: () => setState(() => _expanded = !_expanded),
+            behavior: HitTestBehavior.opaque,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            if (hasImages)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: Icon(
+                                  _expanded
+                                      ? Icons.keyboard_arrow_up
+                                      : Icons.keyboard_arrow_down,
+                                  size: 20,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            Expanded(
+                              child: Text(
+                                widget.lineup.title,
+                                style: const TextStyle(
+                                  color: AppColors.text,
+                                  fontSize: AppText.body,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      if (widget.lineup.description.isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          widget.lineup.description,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: AppText.caption,
+                        if (widget.lineup.description.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            widget.lineup.description,
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: AppText.caption,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 _AnimatedIconButton(
                   icon: widget.lineup.isFavorite ? Icons.star : Icons.star_border,
                   color: widget.lineup.isFavorite
