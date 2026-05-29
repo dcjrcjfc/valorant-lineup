@@ -74,9 +74,41 @@ class LineupSite {
 }
 
 class PresetHeroes {
+  static const List<String> defaultSelectedHeroIds = [
+    'breach',
+    'fade',
+    'kayo',
+    'sova',
+  ];
+
   static const List<Map<String, String>> heroes = [
+    {'id': 'astra', 'name': '星礈', 'icon': 'assets/heroes/astra.png'},
     {'id': 'sova', 'name': '猎枭', 'icon': 'assets/heroes/sova.webp'},
+    {'id': 'brimstone', 'name': '炼狱', 'icon': 'assets/heroes/brimstone.png'},
+    {'id': 'chamber', 'name': '尚勃勒', 'icon': 'assets/heroes/chamber.png'},
+    {'id': 'clove', 'name': '暮蝶', 'icon': 'assets/heroes/clove.png'},
+    {'id': 'cypher', 'name': '零', 'icon': 'assets/heroes/cypher.png'},
+    {'id': 'deadlock', 'name': '钢锁', 'icon': 'assets/heroes/deadlock.png'},
+    {'id': 'gekko', 'name': '盖可', 'icon': 'assets/heroes/gekko.png'},
+    {'id': 'harbor', 'name': '海神', 'icon': 'assets/heroes/harbor.png'},
+    {'id': 'iso', 'name': '壹决', 'icon': 'assets/heroes/iso.png'},
+    {'id': 'jett', 'name': '捷风', 'icon': 'assets/heroes/jett.png'},
     {'id': 'kayo', 'name': 'K/O', 'icon': 'assets/heroes/kayo.webp'},
+    {'id': 'killjoy', 'name': '奇乐', 'icon': 'assets/heroes/killjoy.png'},
+    {'id': 'miks', 'name': '迷核', 'icon': 'assets/heroes/miks.png'},
+    {'id': 'neon', 'name': '霓虹', 'icon': 'assets/heroes/neon.png'},
+    {'id': 'omen', 'name': '幽影', 'icon': 'assets/heroes/omen.png'},
+    {'id': 'phoenix', 'name': '不死鸟', 'icon': 'assets/heroes/phoenix.png'},
+    {'id': 'raze', 'name': '雷兹', 'icon': 'assets/heroes/raze.png'},
+    {'id': 'reyna', 'name': '芮娜', 'icon': 'assets/heroes/reyna.png'},
+    {'id': 'sage', 'name': '贤者', 'icon': 'assets/heroes/sage.png'},
+    {'id': 'skye', 'name': '斯凯', 'icon': 'assets/heroes/skye.png'},
+    {'id': 'tejo', 'name': '钛狐', 'icon': 'assets/heroes/tejo.png'},
+    {'id': 'veto', 'name': '禁灭', 'icon': 'assets/heroes/veto.png'},
+    {'id': 'viper', 'name': '蝰蛇', 'icon': 'assets/heroes/viper.png'},
+    {'id': 'vyse', 'name': '维斯', 'icon': 'assets/heroes/vyse.png'},
+    {'id': 'waylay', 'name': '幻棱', 'icon': 'assets/heroes/waylay.png'},
+    {'id': 'yoru', 'name': '夜露', 'icon': 'assets/heroes/yoru.png'},
     {'id': 'breach', 'name': '铁臂', 'icon': 'assets/heroes/breach.webp'},
     {'id': 'fade', 'name': '黑梦', 'icon': 'assets/heroes/fade.webp'},
   ];

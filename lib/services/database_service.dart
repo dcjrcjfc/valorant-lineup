@@ -10,7 +10,8 @@ class DatabaseService {
   static const String mapsBox = 'maps';
   static const String lineupsBox = 'lineups';
   static const String metaBox = 'meta';
-  static const int _presetVersion = 6; // 预置数据版本号，更新预置数据时递增
+  static const int _presetVersion = 7; // 预置数据版本号，更新预置数据时递增
+  static const String _selectedHeroIdsKey = 'selectedHeroIds';
 
   // 初始化 Hive
   static Future<void> init() async {
@@ -74,9 +75,43 @@ class DatabaseService {
   // 英雄 CRUD
   static List<HeroModel> getAllHeroes() => heroes.values.toList();
 
+  static List<String> getSelectedHeroIds() {
+    final meta = Hive.box(metaBox);
+    final stored = meta.get(_selectedHeroIdsKey);
+    if (stored is List) {
+      return stored.cast<String>();
+    }
+    final defaultIds = PresetHeroes.defaultSelectedHeroIds;
+    meta.put(_selectedHeroIdsKey, defaultIds);
+    return defaultIds;
+  }
+
+  static List<HeroModel> getSelectedHeroes() {
+    final selectedIds = getSelectedHeroIds();
+    return selectedIds
+        .map((id) => getHero(id))
+        .whereType<HeroModel>()
+        .toList();
+  }
+
+  static List<HeroModel> getUnselectedHeroes() {
+    final selectedIds = getSelectedHeroIds().toSet();
+    return getAllHeroes()
+        .where((hero) => !selectedIds.contains(hero.id))
+        .toList()
+      ..sort((a, b) => a.name.compareTo(b.name));
+  }
+
   static HeroModel? getHero(String id) => heroes.get(id);
 
   static Future<void> addHero(HeroModel hero) => heroes.put(hero.id, hero);
+
+  static Future<void> selectHero(String id) async {
+    if (getHero(id) == null) return;
+    final selectedIds = getSelectedHeroIds();
+    if (selectedIds.contains(id)) return;
+    await Hive.box(metaBox).put(_selectedHeroIdsKey, [...selectedIds, id]);
+  }
 
   // 地图 CRUD
   static List<MapModel> getAllMaps() => maps.values.toList();

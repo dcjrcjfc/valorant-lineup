@@ -22,7 +22,7 @@ void main() async {
   const windowOptions = WindowOptions(
     size: Size(800, 600),
     center: true,
-    title: '瓦的技能手册',
+    title: '无畏契约技能释放点位大全',
     titleBarStyle: TitleBarStyle.normal,
   );
   await windowManager.waitUntilReadyToShow(windowOptions, () async {
@@ -87,7 +87,7 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        title: '瓦的技能手册',
+        title: '无畏契约技能释放点位大全',
         theme: ThemeData(
           brightness: Brightness.dark,
           scaffoldBackgroundColor: AppColors.background,

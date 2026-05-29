@@ -29,7 +29,7 @@ class _HeroListScreenState extends State<HeroListScreen>
   }
 
   void _loadData() {
-    final heroes = DatabaseService.getAllHeroes();
+    final heroes = DatabaseService.getSelectedHeroes();
     final maps = DatabaseService.getAllMaps();
     final masteryMap = <String, double>{};
 
@@ -51,6 +51,78 @@ class _HeroListScreenState extends State<HeroListScreen>
     });
   }
 
+  Future<void> _showAddHeroDialog() async {
+    final availableHeroes = DatabaseService.getUnselectedHeroes();
+
+    final selectedHero = await showDialog<HeroModel>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: const Text(
+          '添加英雄',
+          style: TextStyle(color: AppColors.text),
+        ),
+        content: SizedBox(
+          width: 420,
+          height: availableHeroes.isEmpty ? null : 420,
+          child: availableHeroes.isEmpty
+              ? const Padding(
+                  padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                  child: Text(
+                    '所有英雄都已添加',
+                    style: TextStyle(color: AppColors.textSecondary),
+                  ),
+                )
+              : ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: availableHeroes.length,
+                  separatorBuilder: (_, _) => const Divider(
+                    height: 1,
+                    color: AppColors.background,
+                  ),
+                  itemBuilder: (context, index) {
+                    final hero = availableHeroes[index];
+                    return ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor:
+                            AppColors.primary.withValues(alpha: 0.2),
+                        backgroundImage: AssetImage(hero.icon),
+                        onBackgroundImageError: (_, _) {},
+                      ),
+                      title: Text(
+                        hero.name,
+                        style: const TextStyle(
+                          color: AppColors.text,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.add,
+                        color: AppColors.primary,
+                      ),
+                      onTap: () => Navigator.pop(context, hero),
+                    );
+                  },
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text(
+              '取消',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (selectedHero != null) {
+      await DatabaseService.selectHero(selectedHero.id);
+      if (mounted) _loadData();
+    }
+  }
+
   @override
   void dispose() {
     _animController.dispose();
@@ -61,8 +133,13 @@ class _HeroListScreenState extends State<HeroListScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('瓦的技能手册'),
+        title: const Text('无畏契约技能释放点位大全'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.person_add_alt_1),
+            tooltip: '添加英雄',
+            onPressed: _showAddHeroDialog,
+          ),
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () => context.push('/search'),

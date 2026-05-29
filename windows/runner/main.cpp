@@ -27,7 +27,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"valorant_lineup", origin, size)) {
+  if (!window.Create(
+          L"\u65E0\u754F\u5951\u7EA6\u6280\u80FD\u91CA\u653E\u70B9\u4F4D\u5927\u5168",
+          origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
