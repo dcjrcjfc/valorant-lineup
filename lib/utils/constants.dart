@@ -75,11 +75,10 @@ class LineupSite {
 
 class PresetHeroes {
   static const List<Map<String, String>> heroes = [
-    {'id': 'sova', 'name': '猎枭', 'icon': 'assets/heroes/sova.png'},
-    {'id': 'cypher', 'name': '零', 'icon': 'assets/heroes/cypher.png'},
-    {'id': 'breach', 'name': '铁臂', 'icon': 'assets/heroes/breach.png'},
-    {'id': 'fade', 'name': '黑梦', 'icon': 'assets/heroes/fade.png'},
-    {'id': 'phoenix', 'name': '火男', 'icon': 'assets/heroes/phoenix.png'},
+    {'id': 'sova', 'name': '猎枭', 'icon': 'assets/heroes/sova.webp'},
+    {'id': 'kayo', 'name': 'K/O', 'icon': 'assets/heroes/kayo.webp'},
+    {'id': 'breach', 'name': '铁臂', 'icon': 'assets/heroes/breach.webp'},
+    {'id': 'fade', 'name': '黑梦', 'icon': 'assets/heroes/fade.webp'},
   ];
 }
 

@@ -10,7 +10,7 @@ class DatabaseService {
   static const String mapsBox = 'maps';
   static const String lineupsBox = 'lineups';
   static const String metaBox = 'meta';
-  static const int _presetVersion = 4; // 预置数据版本号，更新预置数据时递增
+  static const int _presetVersion = 6; // 预置数据版本号，更新预置数据时递增
 
   // 初始化 Hive
   static Future<void> init() async {
@@ -25,7 +25,6 @@ class DatabaseService {
     final metaBoxTemp = await Hive.openBox(metaBox);
     final storedVersion = metaBoxTemp.get('presetVersion', defaultValue: 0) as int;
     if (storedVersion < _presetVersion) {
-      await Hive.deleteBoxFromDisk(lineupsBox);
       await Hive.deleteBoxFromDisk(mapsBox);
     }
 
